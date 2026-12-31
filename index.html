@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>うっておぼえる都道ふ県</title>
+<meta name="claude:search" content="都道府県の形をした敵を1体ずつ倒して、47都道府県の形・名前・場所を覚える小学生向けシューティングゲーム。地方ごとの8ステージを日本地図から選び、敵はりんごやお茶など県の名産品を撃ってくる。倒した県は図鑑に集まる。青い海と色分けした日本地図の画面。Japanese prefecture shooting game, geography learning, shoot 'em up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="title" class="screen">
+  <div class="map" id="titleMap" aria-hidden="true"></div>
+  <div class="words">
+    <h1>うっておぼえる<br>都道ふ県</h1>
+    <p>県の形を うちおとして、47この 名前を おぼえよう！</p>
+    <div class="row"><button id="toStages" class="big">あそぶ</button><button data-go="book">図かん</button><button class="sound"></button></div>
+    <small>地図：<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">「地球地図日本」（国土地理院）</a>をもとに 作ったものです</small>
+  </div>
+</section>
+
+<section id="stages" class="screen" hidden>
+  <header><button data-go="title">もどる</button><h2>ステージを えらぼう</h2><button data-go="book">図かん</button><button class="sound"></button></header>
+  <div class="split"><div class="map" id="stageMap"></div><div class="side"><div id="stageList"></div><button id="startStage" class="big"></button></div></div>
+</section>
+
+<section id="book" class="screen" hidden>
+  <header><button id="bookBack">もどる</button><h2>図かん <span id="bookCount"></span></h2><button class="sound"></button></header>
+  <div id="bookList"></div>
+</section>
+
+<section id="battle" class="screen" hidden>
+  <div id="frame">
+    <canvas id="game" aria-label="ゲームの画面"></canvas>
+    <button id="pause">一時てい止</button>
+    <button id="special" tabindex="-1" disabled><span>ひっさつ</span></button>
+    <div id="banner" role="status"></div>
+    <div id="panel" hidden></div>
+  </div>
+</section>
+
+<dialog id="detail"></dialog>
+
+<script src="js/prefectures.js"></script>
+<script src="js/specialties.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
