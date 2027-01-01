@@ -275,6 +275,7 @@ window.Game = (() => {
     addEventListener('keydown', ev => { if (s && /^(Arrow|Key[WASD]$)/.test(ev.code)) { keys.add(ev.code); if (!s.paused) ev.preventDefault(); } });
     addEventListener('keydown', ev => { if (s && !s.paused && ev.code === 'Space' && (s.phase === 'fight' || s.phase === 'intro' || s.phase === 'won')) { ev.preventDefault(); if (!ev.repeat) special(); } });
     addEventListener('keyup', ev => keys.delete(ev.code));
+    addEventListener('blur', () => keys.clear()); // 他のウィンドウに移ると keyup が来ないので、おしっぱなしを防ぐ
     new ResizeObserver(resize).observe(cv);
   }
   return { init, start, retry, stop, pause, makeShape, inside, special, step: update, get state() { return s; } };

@@ -103,6 +103,9 @@ dialog button{background:#d8eef7}
 .goods img{width:56px;height:56px}
 .goods b{display:block;font-size:1.15em;color:#b3201a}
 #banner .goods{margin:8px 0 0}
+#banner .goods div{grid-template-columns:calc(56*var(--u)) 1fr}
+#banner .goods img,#banner .trio img{width:calc(56*var(--u));height:calc(56*var(--u))}
+#banner small{font-size:calc(13*var(--u))}
 #banner .goods p{font-size:min(4.2cqw,18px);line-height:1.35}
 .atk{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.72em;color:#b3201a}
 .atk img{width:3em;height:3em}
@@ -112,14 +115,18 @@ dialog button{background:#d8eef7}
 #special{position:absolute;right:2%;bottom:1.4%;width:25%;height:8.6cqh;min-height:0;padding:0;border:3px solid #fff;border-radius:16px;color:#fff;font-size:min(4.6cqw,22px);box-shadow:none;text-shadow:0 2px 0 #06274a;touch-action:none;background:linear-gradient(90deg,#e23c8a var(--v,0%),#23405a var(--v,0%))}
 #special:not(:disabled){background:linear-gradient(90deg,#ff5a4d,#ff9f3d,#e0b400,#2fae5c,#3d8fe0,#9a5be0);animation:glow .7s infinite alternate}
 @keyframes glow{to{box-shadow:0 0 0 5px #ffe14d}}
-#panel{position:absolute;inset:0;background:#04233cd0;display:grid;align-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;overflow-y:auto}
+/* --u は画面の枠の大きさに合わせてちぢむ 1px。小さいウィンドウでも中身が枠におさまる */
+#panel,#banner{--u:min(1px,.25cqw)}
+#panel{position:absolute;inset:0;background:#04233cd0;display:grid;align-content:center;align-content:safe center;justify-items:center;gap:calc(14*var(--u));padding:calc(16*var(--u));text-align:center;overflow-y:auto}
 #panel h2{font-size:min(10cqw,46px)}
-#panel p{font-size:18px}
-#panel .names{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#panel .names button{border-radius:12px;padding:6px 12px}
+#panel p{font-size:calc(18*var(--u))}
+#panel button{font-size:calc(17*var(--u));min-height:calc(46*var(--u));padding:calc(8*var(--u)) calc(16*var(--u))}
+#panel button.big{font-size:calc(26*var(--u));padding:calc(10*var(--u)) calc(30*var(--u))}
+#panel .names{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));justify-content:center}
+#panel .names button{border-radius:12px;padding:calc(6*var(--u)) calc(12*var(--u))}
 #panel.gold{background:radial-gradient(circle at 50% 40%,#ffe14d,#f08a24)}
 #panel.gold h2,#panel.gold p{color:#5a1a05}
-#panel.gold svg{width:80%;height:34cqh}
+#panel.gold svg{width:80%;height:26cqh}
 #panel.gold svg path{fill:#fff;stroke:#5a1a05}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
