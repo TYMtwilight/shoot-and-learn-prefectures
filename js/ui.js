@@ -173,7 +173,6 @@
   });
   addEventListener('keydown', ev => { if (screen === 'battle' && (ev.code === 'Escape' || ev.code === 'KeyP') && !ev.repeat) pause(!Game.state.paused); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
-  addEventListener('blur', () => pause(true));
 
   $('titleMap').innerHTML = svg(REGIONS.map(r => r.prefs.map(c => `<path fill="${r.color}" d="${D[c]}"/>`).join('')).join(''));
   showSound();
